@@ -4,8 +4,7 @@
     <application
         android:allowBackup="false"
         android:label="Neural Network 3-2-2"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:usesCleartextTraffic="false">
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
             android:name="com.example.neuralnetwork322.MainActivity"
@@ -19,4 +18,6 @@
         </activity>
 
     </application>
+
 </manifest>
+
