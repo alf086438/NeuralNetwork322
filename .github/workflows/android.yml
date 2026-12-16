@@ -18,20 +18,40 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: Gradle installieren
+      - name: Gradle einrichten
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: '8.9'
 
       - name: Android SDK installieren
-        uses: android-actions/setup-android@v3
+        shell: bash
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" \
+            -type f -name sdkmanager | head -n 1)
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "SDK Manager nicht gefunden!"
+            exit 1
+          fi
+
+          yes | "$SDKMANAGER" --licenses || true
+
+          "$SDKMANAGER" --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: APK erstellen
         run: gradle assembleDebug
 
       - name: APK bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeuralNetwork322-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+
         uses: actions/upload-artifact@v4
         with:
           name: NeuralNetwork322-APK
